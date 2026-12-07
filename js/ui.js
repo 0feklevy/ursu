@@ -19,6 +19,10 @@ export const ICONS = {
   lock: P('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
   eye: P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   plus: P('<path d="M12 5v14M5 12h14"/>'),
+  mic: P('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+  exam: P('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>'),
+  edit: P('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
+  trash: P('<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/>'),
 };
 export const icon = (n) => ICONS[n] || "";
 

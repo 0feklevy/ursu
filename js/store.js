@@ -16,7 +16,8 @@ export function defaultState() {
     stats: { answers: 0, correct: 0, reviews: 0, quizzes: 0, perfectQuizzes: 0 },
     lessons: {},     // lessonId -> { done, best (0-100), count, at }
     words: {},       // wordId -> { ease, interval, reps, lapses, due, last }
-    achievements: {} // id -> day earned
+    achievements: {}, // id -> day earned
+    custom: {}       // own word cards: id ("c_...") -> { id, ro, he, ex_ro, ex_he, at }
   };
 }
 
@@ -28,7 +29,7 @@ export function migrate(o) {
   s.profile = { ...d.profile, ...(o.profile || {}) };
   s.xp = { ...d.xp, ...(o.xp || {}) };
   s.stats = { ...d.stats, ...(o.stats || {}) };
-  for (const k of ["days", "lessons", "words", "achievements"]) if (!o[k] || typeof o[k] !== "object") s[k] = {};
+  for (const k of ["days", "lessons", "words", "achievements", "custom"]) if (!o[k] || typeof o[k] !== "object") s[k] = {};
   if (typeof s.xp.total !== "number") s.xp.total = 0;
   s.v = SCHEMA_VERSION;
   return s;
@@ -39,12 +40,12 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) return migrate(JSON.parse(raw));
-  } catch (e) { console.warn("Hai: could not read saved progress, starting fresh", e); }
+  } catch (e) { console.warn("Ursu: could not read saved progress, starting fresh", e); }
   return defaultState();
 }
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch (e) { console.warn("Hai: could not save progress", e); }
+  catch (e) { console.warn("Ursu: could not save progress", e); }
 }
 
 export function get() { return state || (state = load()); }
@@ -72,7 +73,7 @@ export function exportJSON() {
 export function parseImport(text) {
   const o = JSON.parse(text);
   const data = o && o.app === "hai-romana-web" ? o.data : o;
-  if (!data || typeof data !== "object" || !("xp" in data || "words" in data || "lessons" in data)) throw new Error("not a Hai progress file");
+  if (!data || typeof data !== "object" || !("xp" in data || "words" in data || "lessons" in data)) throw new Error("not an Ursu progress file");
   return migrate(data);
 }
 export function importJSON(text) { replace(parseImport(text)); }
@@ -95,6 +96,7 @@ export function merge(a, b) {
     if (!n || (v.last || "") > (n.last || "")) out.words[k] = v;
   }
   for (const [k, v] of Object.entries(older.achievements)) if (!out.achievements[k]) out.achievements[k] = v;
+  for (const [k, v] of Object.entries(older.custom || {})) if (!out.custom[k]) out.custom[k] = v;
   out.xp.total = Math.max(a.xp.total, b.xp.total, Object.values(out.days).reduce((s, d) => s + (d.xp || 0), 0));
   out.best = Math.max(a.best || 0, b.best || 0);
   for (const k of Object.keys(out.stats)) out.stats[k] = Math.max(a.stats[k] || 0, b.stats[k] || 0);
@@ -138,3 +140,18 @@ export function award({ xp = 0, answers = 0, correct = 0, lessons = 0, reviews =
     s.best = Math.max(s.best, streak(s));
   });
 }
+
+// ---------- own word cards ----------
+const clean = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+export function addCustom({ ro, he, ex_ro = "", ex_he = "" }) {
+  const id = "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  update((s) => {
+    s.custom[id] = { id, ro: clean(ro, 80), he: clean(he, 80), ex_ro: clean(ex_ro, 200), ex_he: clean(ex_he, 200), at: today() };
+    s.words[id] = { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: today(), last: "" }; // scheduled by the SRS from today
+  });
+  return id;
+}
+export function updateCustom(id, { ro, he, ex_ro = "", ex_he = "" }) {
+  update((s) => { if (s.custom[id]) Object.assign(s.custom[id], { ro: clean(ro, 80), he: clean(he, 80), ex_ro: clean(ex_ro, 200), ex_he: clean(ex_he, 200) }); });
+}
+export function removeCustom(id) { update((s) => { delete s.custom[id]; delete s.words[id]; }); }

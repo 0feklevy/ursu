@@ -1,12 +1,13 @@
 import * as store from "../store.js";
-import { loadCurriculum, KIND_HE } from "../data.js";
+import { loadCurriculum, KIND_HE, isExamLesson } from "../data.js";
 import { mix, fmt, daysBetween, esc } from "../util.js";
 import { icon } from "../ui.js";
 import { isDue } from "../srs.js";
 
-export function nextLesson(cur) {
+/** The first lesson not done yet. scope: "course" (the language path), "exam" (workshop and simulations) or "all". */
+export function nextLesson(cur, scope = "course") {
   const s = store.get();
-  return cur.lessons.find((l) => !s.lessons[l.id]?.done && ((l.cards?.length || 0) + (l.exercises?.length || 0) > 0)) || null;
+  return cur.lessons.find((l) => (scope === "all" || (scope === "exam") === isExamLesson(l)) && !s.lessons[l.id]?.done && ((l.cards?.length || 0) + (l.exercises?.length || 0) > 0)) || null;
 }
 export function dueCount(s = store.get()) {
   const t = store.today();
@@ -33,6 +34,7 @@ export async function render(root) {
   const reached = xp >= goal;
   const left = Math.max(0, goal - xp);
   const next = nextLesson(cur);
+  const nextExam = nextLesson(cur, "exam");
   const due = dueCount(s);
   const ex = examCountdown(s);
   const lv = store.levelInfo(s.xp.total);
@@ -63,7 +65,7 @@ export async function render(root) {
   <div class="two">
     <section class="card cont">
       <h2>${done ? "להמשיך מאיפה שעצרתם" : "השיעור הראשון"}</h2>
-      ${next ? `<p class="cont-t">${mix(next.title_he)}</p><p class="note">${mix(next._unit.title_he)} · ${mix(next._section.title_he)} · ${KIND_HE[next.kind] || "שיעור"}</p><a class="btn block" href="#/lesson/${next.id}">${done ? "להמשיך" : "מתחילים"}</a>` : `<p>סיימתם את כל השיעורים. אפשר לחזור לכל שיעור במסלול, ולתרגל מילים בכרטיסיות.</p><a class="btn block" href="#/learn">למסלול</a>`}
+      ${next ? `<p class="cont-t">${mix(next.title_he)}</p><p class="note">${mix(next._unit.title_he)} · ${mix(next._section.title_he)} · ${KIND_HE[next.kind] || "שיעור"}</p><a class="btn block" href="#/lesson/${next.id}">${done ? "להמשיך" : "מתחילים"}</a>` : `<p>סיימתם את כל שיעורי המסלול. ${nextExam ? "הצעד הבא הוא סדנת המבחן." : "אפשר לחזור לכל שיעור, ולתרגל מילים בכרטיסיות."}</p><a class="btn block" href="#/${nextExam ? "exam" : "learn"}">${nextExam ? "לסדנת המבחן" : "למסלול"}</a>`}
     </section>
     <section class="card rev">
       <h2>חזרות להיום</h2>
@@ -72,7 +74,7 @@ export async function render(root) {
   </div>
 
   <section class="card exam">
-    ${ex === null ? `<h2>מתי המבחן?</h2><p>קבעו תאריך בפרופיל, ותראו כאן ספירה לאחור.</p><a class="btn small secondary" href="#/profile">לפרופיל</a>` : ex >= 0 ? `<h2>עד המבחן</h2><p class="big-n">${ex === 0 ? "היום" : fmt(ex)}</p>${ex > 0 ? `<p class="note">${ex === 1 ? "יום אחד" : "ימים"} לפי התאריך שקבעתם</p>` : ""}` : `<h2>תאריך המבחן עבר</h2><p>אפשר לעדכן תאריך חדש בפרופיל.</p><a class="btn small secondary" href="#/profile">לפרופיל</a>`}
+    ${ex === null ? `<h2>מתי המבחן?</h2><p>קבעו תאריך בעמוד המבחן, ותראו כאן ספירה לאחור.</p><a class="btn small secondary" href="#/exam">למבחן</a>` : ex >= 0 ? `<h2>עד המבחן</h2><p class="big-n">${ex === 0 ? "היום" : fmt(ex)}</p>${ex > 0 ? `<p class="note">${ex === 1 ? "יום אחד" : "ימים"} לפי התאריך שקבעתם</p>` : ""}<a class="btn small secondary" href="#/exam">לעמוד המבחן</a>` : `<h2>תאריך המבחן עבר</h2><p>אפשר לעדכן תאריך חדש בעמוד המבחן.</p><a class="btn small secondary" href="#/exam">למבחן</a>`}
   </section>
   </div>`;
 }

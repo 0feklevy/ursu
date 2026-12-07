@@ -18,6 +18,23 @@ export const POS = { noun: "שם עצם", verb: "פועל", adj: "תואר", adv
 export const GENDER = { m: "זכר", f: "נקבה", n: "ניטרלי" };
 export const KIND_HE = { lesson: "שיעור", dialogue: "דיאלוג", reading: "קריאה", listening: "האזנה", writing: "כתיבה", speaking: "דיבור", grammar: "דקדוק", review: "חזרה", checkpoint: "שער", exam: "סימולציה" };
 
+/** An own card as a word object the views understand. */
+export function customWord(c) {
+  return { id: c.id, ro: c.ro, he: c.he, ex_ro: c.ex_ro || "", ex_he: c.ex_he || "", pos: "other", level: "", theme: "", custom: true };
+}
+/** The course words plus the user's own cards (fresh each call, so edits show at once). */
+export function withCustom(W, s) {
+  const mine = Object.values(s.custom || {}).map(customWord);
+  const list = mine.length ? [...W.list, ...mine] : W.list;
+  const byId = new Map(W.byId);
+  for (const w of mine) byId.set(w.id, w);
+  return { list, byId, mine };
+}
+
+// The exam section (workshop + simulations) is kept out of the language path.
+export const EXAM_UNITS = new Set(["u4", "u5"]);
+export const isExamLesson = (l) => EXAM_UNITS.has(l._unit?.id);
+
 export function loadWords() {
   return (wordsP ||= json("words.json").then((d) => {
     const list = d.words;
@@ -25,6 +42,12 @@ export function loadWords() {
     for (const w of list) w._k = searchKey(w.ro) + " " + searchKey((w.he || "") + " " + (w.alts_he || []).join(" "));
     return { list, byId };
   }));
+}
+
+let guideP;
+/** The exam guide topics (data/guide.json). Never rejects: an empty list when the file is missing. */
+export function loadGuide() {
+  return (guideP ||= json("guide.json").then((d) => (Array.isArray(d?.guide) ? d.guide : [])).catch(() => []));
 }
 
 export function loadCurriculum() {

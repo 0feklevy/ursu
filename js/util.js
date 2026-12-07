@@ -1,6 +1,6 @@
 // Small helpers: escaping, Romanian-in-Hebrew wrapping, dates, shuffling.
 const W = "[A-Za-z\\u00C0-\\u024F][A-Za-z\\u00C0-\\u024F0-9'’\\-]*";
-const LATIN = new RegExp(`${W}(?:(?:[ ]*[/=+\\u2192][ ]*|[,.;:]?[ ]+)${W})*`, "g");
+const LATIN = new RegExp(`${W}(?:(?:[ ]*[/=+\\u2192][ ]*|[,.;:]?[ ]+|[ ]*\\([ ]*|\\)[,.;:]?[ ]*)${W})*`, "g");
 
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -17,8 +17,12 @@ export function he(s) {
   let out = "", last = 0, m;
   LATIN.lastIndex = 0;
   while ((m = LATIN.exec(s))) {
-    out += esc(s.slice(last, m.index)) + ro(m[0]);
-    last = m.index + m[0].length;
+    let run = m[0];
+    // "ț = ts (țară, mulțumesc)" is one Latin phrase: keep its closing bracket inside the LTR run.
+    const open = (run.match(/\(/g) || []).length - (run.match(/\)/g) || []).length;
+    if (open > 0 && s[m.index + run.length] === ")") { run += ")"; LATIN.lastIndex++; }
+    out += esc(s.slice(last, m.index)) + ro(run);
+    last = m.index + run.length;
   }
   return out + esc(s.slice(last));
 }

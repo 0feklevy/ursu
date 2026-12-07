@@ -1,4 +1,6 @@
-import { soundOn, setSound, sfx } from "../sfx.js";
+import { soundOn, setSound, sfx, vibeOn, setVibe, vibeSupported, buzz } from "../sfx.js";
+import { speakingOn, setSpeaking, speechSupported } from "../speech.js";
+import { readiness } from "../readiness.js";
 import * as store from "../store.js";
 import * as sync from "../sync.js";
 import { loadWords, loadCurriculum } from "../data.js";
@@ -9,28 +11,9 @@ import { icon, toast, confirmDialog } from "../ui.js";
 import { examCountdown, daysText } from "./dashboard.js";
 import * as offline from "../offline.js";
 
+export { readiness };
 export const AVATARS = ["bear_wave", "bear_happy", "bear_cheer", "bear_honey", "bear_read", "bear_think", "bear_teach", "bear_write", "bear_listen", "bear_speak", "bear_fire", "bear_trophy", "bear_diploma", "bear_point", "bear_sleep"];
 const AV_NAME = { bear_wave: "מנופף", bear_happy: "שמח", bear_cheer: "מריע", bear_honey: "עם דבש", bear_read: "קורא", bear_think: "חושב", bear_teach: "מלמד", bear_write: "כותב", bear_listen: "מקשיב", bear_speak: "מדבר", bear_fire: "בלהבות", bear_trophy: "עם גביע", bear_diploma: "עם תעודה", bear_point: "מצביע", bear_sleep: "ישן", bear_head: "ראש" };
-
-/** Rough, transparent estimate from practice data. Not a prediction of an exam score. */
-export function readiness(s, totals) {
-  const lessons = totals.lessons ? Object.values(s.lessons).filter((l) => l.done).length / totals.lessons : 0;
-  const words = totals.words ? Math.min(1, Object.keys(s.words).length / 1500) : 0;
-  const strong = Object.values(s.words).filter((c) => c.interval >= 7).length;
-  const memory = Math.min(1, strong / 600);
-  const acc = s.stats.answers >= 20 ? s.stats.correct / s.stats.answers : null;
-  const t = store.today();
-  const active = Array.from({ length: 28 }, (_, i) => s.days[addDays(t, -i)]?.xp > 0).filter(Boolean).length / 28;
-  const parts = [
-    { he: "שיעורים שהושלמו", v: lessons, w: 0.4 },
-    { he: "מילים שנלמדו", v: words, w: 0.15 },
-    { he: "מילים שנקלטו היטב", v: memory, w: 0.15 },
-    { he: "דיוק בתשובות", v: acc === null ? 0 : acc * Math.min(1, s.stats.answers / 150), w: 0.2, na: acc === null },
-    { he: "עקביות ב-28 הימים האחרונים", v: active, w: 0.1 },
-  ];
-  const score = Math.round(parts.reduce((a, p) => a + p.v * p.w, 0) * 100);
-  return { score, parts };
-}
 
 function heatmap(s) {
   const goal = s.profile.dailyGoal, t = store.today();
@@ -56,7 +39,6 @@ export async function render(root) {
     const lv = store.levelInfo(s.xp.total);
     const acc = store.accuracy(s);
     const ex = examCountdown(s);
-    const rd = readiness(s, { lessons: cur.lessons.length, words: W.list.length });
     const st = store.streak(s);
     const got = ACHIEVEMENTS.map((a) => ({ ...a, on: !!s.achievements[a.id] }));
     const ss = sync.getStatus();
@@ -81,24 +63,24 @@ export async function render(root) {
 
     <section class="card"><h2>יעד יומי</h2><div class="goals" role="radiogroup" aria-label="יעד יומי בנקודות">${[10, 20, 30, 50].map((g) => `<button type="button" class="goal-b ${g === s.profile.dailyGoal ? "sel" : ""}" role="radio" aria-checked="${g === s.profile.dailyGoal}" data-goal="${g}"><b>${g}</b><span>נקודות</span></button>`).join("")}</div><p class="note">שיעור אחד נותן בערך 15 עד 25 נקודות.</p></section>
 
-    <section class="card"><h2>המבחן</h2><div class="exam-f"><label for="ed">תאריך המבחן</label><input id="ed" type="date" class="inp" value="${esc(s.profile.examDate)}"></div>${ex === null ? `<p class="note">לא נקבע תאריך. בדקו את מועדי המבחן באתר הרשמי של המכון.</p>` : ex >= 0 ? `<p class="countdown"><b>${ex === 0 ? "היום!" : fmt(ex)}</b> ${ex === 0 ? "" : ex === 1 ? "יום אחד עד המבחן" : "ימים עד המבחן"}</p>` : `<p class="note">התאריך עבר. אפשר לבחור תאריך חדש.</p>`}</section>
+    <section class="card"><h2>המבחן</h2><p class="note">${ex === null ? "לא נקבע תאריך מבחן." : ex >= 0 ? `${ex === 0 ? "המבחן היום" : `עוד ${daysText(ex)} למבחן`}.` : "התאריך שנקבע עבר."} את התאריך, המדריך והערכת המוכנות מוצאים בעמוד המבחן.</p><a class="btn small secondary" href="#/exam">לעמוד המבחן</a></section>
 
     <section class="card"><h2>פעילות ב-12 השבועות האחרונים</h2>${heatmap(s)}</section>
-
-    <section class="card"><h2>הערכת מוכנות <span class="chip warn">הערכה בלבד</span></h2>
-      <div class="rd"><div class="rd-n"><b>${rd.score}%</b></div><div class="meter" role="progressbar" aria-label="הערכת מוכנות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rd.score}"><i style="width:${rd.score}%"></i></div></div>
-      <ul class="rd-parts">${rd.parts.map((p) => `<li><span>${p.he}</span><span class="meter sm"><i style="width:${Math.round(p.v * 100)}%"></i></span><b>${p.na ? "עוד אין נתונים" : Math.round(p.v * 100) + "%"}</b></li>`).join("")}</ul>
-      <p class="note">זו הערכה פנימית שמבוססת רק על מה שתרגלתם באתר. היא לא ציון, לא תחזית לתוצאות המבחן, ואינה קשורה לגוף רשמי כלשהו.</p></section>
 
     <section class="card"><h2>הישגים</h2><ul class="ach">${got.map((a) => `<li class="${a.on ? "on" : ""}"><span class="a-i">${icon(a.on ? "star" : "lock")}</span><span><b>${a.he}</b><small>${a.desc}</small></span></li>`).join("")}</ul></section>
 
     ${sync.enabled ? `<section class="card"><h2>סנכרון בענן</h2>${ss.signedIn ? `<p>מחוברים כ-<span dir="ltr">${esc(ss.email)}</span>. ${ss.status === "syncing" ? "מסנכרן..." : ss.status === "ok" ? "הסנכרון האחרון הצליח." : ss.status === "error" ? "הסנכרון נכשל, נסו שוב." : ""}</p><div class="row2"><button class="btn small" id="syncnow">סנכרון עכשיו</button><button class="btn small secondary" id="signout">התנתקות</button></div>` : `<p class="note">אפשר לשמור את ההתקדמות בענן ולהמשיך ממכשיר אחר. נשלח אליכם קישור כניסה לאימייל.</p><form id="signin" class="row2"><label class="sr-only" for="em">אימייל</label><input id="em" class="inp" type="email" dir="ltr" required placeholder="name@example.com" autocomplete="email"><button class="btn small">שליחת קישור</button></form>`}</section>` : ""}
 
-    <section class="card"><h2>צלילים</h2><label class="switch-row"><input type="checkbox" id="snd" ${soundOn() ? "checked" : ""}> <span>צלילי משוב (תשובה נכונה, טעות, סיום שיעור)</span></label></section>
+    <section class="card"><h2>צלילים, רטט ודיבור</h2><div class="switches">
+      <label class="switch-row"><input type="checkbox" id="snd" ${soundOn() ? "checked" : ""}> <span>צלילי משוב (תשובה נכונה, טעות, סיום שיעור)</span></label>
+      <label class="switch-row"><input type="checkbox" id="vib" ${vibeOn() ? "checked" : ""} ${vibeSupported() ? "" : "disabled"}> <span>רטט${vibeSupported() ? " (קצר על תשובה נכונה, כפול על טעות)" : ""}</span></label>
+      ${vibeSupported() ? "" : `<p class="note">המכשיר או הדפדפן הזה לא תומכים ברטט מהאתר.</p>`}
+      <label class="switch-row"><input type="checkbox" id="spk" ${speakingOn() ? "checked" : ""}> <span>תרגילי דיבור עם מיקרופון</span></label>
+      ${speechSupported() ? `<p class="note">האתר מקשיב דרך זיהוי הדיבור של הדפדפן ובודק אם אמרתם את המשפט. אין שמירה של הקלטות באתר.</p>` : `<p class="note">הדפדפן הזה לא תומך בזיהוי דיבור (למשל Firefox), ולכן תרגילי הדיבור מדולגים בלי פגיעה בנקודות.</p>`}</div></section>
     ${offline.supported() ? `<section class="card" id="offc"><h2>שימוש בלי אינטרנט</h2><p class="note" id="off-st" aria-live="polite">בודקים מה שמור בדפדפן…</p><div class="meter sm" id="off-m" hidden role="progressbar" aria-label="התקדמות השמירה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="width:0%"></i></div><div class="row2"><button class="btn small" id="off-site">שמירת האתר</button><button class="btn small secondary" id="off-aud">שמירת ההקלטות</button><button class="btn small secondary" id="off-clr">מחיקת השמירה</button></div><p class="note">אחרי השמירה אפשר לתרגל גם בלי חיבור. ההקלטות תופסות כ-<bdi dir="ltr">95 MB</bdi>, ולכן כדאי לשמור אותן בוויפיי. גם כל הקלטה שכבר השמעתם נשמרת לבד.</p></section>` : ""}
     <section class="card"><h2>הנתונים שלי</h2><p class="note">ההתקדמות שמורה בדפדפן הזה בלבד. כדאי לייצא עותק מדי פעם, ואפשר לייבא אותו בדפדפן אחר.</p><div class="row2"><button class="btn small" id="exp">ייצוא התקדמות</button><button class="btn small secondary" id="imp">ייבוא התקדמות</button><input type="file" id="file" accept="application/json,.json" hidden><button class="btn small secondary danger" id="rst">איפוס הכול</button></div></section>
 
-    <section class="card disc"><p class="note">Hai! הוא פרויקט עצמאי ואינו קשור ל-ILR. מבנה המבחן ומועדיו נקבעים על ידי הגוף המארגן, ויש לבדוק אותם באתר הרשמי.</p></section>
+    <section class="card disc"><p class="note">Ursu הוא פרויקט עצמאי ואינו קשור ל-ILR. מבנה המבחן ומועדיו נקבעים על ידי הגוף המארגן, ויש לבדוק אותם באתר הרשמי.</p></section>
     </div>`;
     wire();
   }
@@ -108,8 +90,9 @@ export async function render(root) {
     $("#nm").addEventListener("change", (e) => store.update((s) => { s.profile.name = e.target.value.trim().slice(0, 24); }));
     root.querySelectorAll("[data-av]").forEach((b) => (b.onclick = () => { store.update((s) => { s.profile.avatar = b.dataset.av; }); document.dispatchEvent(new Event("hai:avatar")); draw(); root.querySelector(`[data-av="${b.dataset.av}"]`)?.focus(); }));
     root.querySelectorAll("[data-goal]").forEach((b) => (b.onclick = () => { store.update((s) => { s.profile.dailyGoal = +b.dataset.goal; }); draw(); root.querySelector(`[data-goal="${b.dataset.goal}"]`)?.focus(); }));
-    $("#ed").addEventListener("change", (e) => { store.update((s) => { s.profile.examDate = e.target.value; }); checkAchievements(); draw(); });
     $("#snd").onchange = (e) => { setSound(e.target.checked); if (e.target.checked) sfx("correct"); };
+    $("#vib").onchange = (e) => { setVibe(e.target.checked); if (e.target.checked) buzz("correct"); };
+    $("#spk").onchange = (e) => setSpeaking(e.target.checked);
     $("#exp").onclick = () => {
       const blob = new Blob([store.exportJSON()], { type: "application/json" });
       const a = document.createElement("a");

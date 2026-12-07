@@ -1,14 +1,12 @@
 import * as store from "../store.js";
-import { loadCurriculum, KIND_HE } from "../data.js";
+import { loadCurriculum, KIND_HE, isExamLesson } from "../data.js";
 import { mix, fmt } from "../util.js";
 import { icon } from "../ui.js";
 import { nextLesson } from "./dashboard.js";
 
-export async function render(root) {
-  const cur = await loadCurriculum();
-  const s = store.get();
-  const next = nextLesson(cur);
-  const unitHtml = cur.units.map((u) => {
+/** Accordion of units (shared by the path and the exam section). `next` is the lesson to highlight. */
+export function unitsHtml(units, s, next) {
+  return units.map((u) => {
     const ls = u.sections.flatMap((x) => x.lessons);
     const dn = ls.filter((l) => s.lessons[l.id]?.done).length;
     const open = next && next._unit === u;
@@ -21,5 +19,14 @@ export async function render(root) {
       }).join("")}</ol></div>`).join("")}
     </details>`;
   }).join("");
-  root.innerHTML = `<div class="page"><h1 tabindex="-1">המסלול</h1><p class="lead">יחידות, פרקים ושיעורים. אפשר ללכת לפי הסדר או לקפוץ לכל שיעור.</p>${next ? `<a class="btn" href="#/lesson/${next.id}">להמשיך: ${mix(next.title_he)}</a>` : ""}<div class="units">${unitHtml}</div></div>`;
+}
+
+export async function render(root) {
+  const cur = await loadCurriculum();
+  const s = store.get();
+  const next = nextLesson(cur);
+  const units = cur.units.filter((u) => !u.sections.flatMap((x) => x.lessons).some(isExamLesson));
+  const all = units.flatMap((u) => u.sections.flatMap((x) => x.lessons));
+  const dn = all.filter((l) => s.lessons[l.id]?.done).length;
+  root.innerHTML = `<div class="page"><h1 tabindex="-1">המסלול</h1><p class="lead">יחידות, פרקים ושיעורים. אפשר ללכת לפי הסדר או לקפוץ לכל שיעור. ${fmt(dn)} מתוך ${fmt(all.length)} שיעורים הושלמו.</p>${next ? `<a class="btn" href="#/lesson/${next.id}"><span>להמשיך: ${mix(next.title_he)}</span></a>` : `<a class="btn" href="#/exam">לסדנת המבחן</a>`}<div class="units">${unitsHtml(units, s, next)}</div></div>`;
 }

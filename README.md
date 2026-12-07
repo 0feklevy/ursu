@@ -2,7 +2,7 @@
 
 האתר של Hai!: תרגול רומנית בעברית לקראת מבחן ה-B1 של ILR (אטסטט). חינם, בלי הרשמה ובלי מעקב.
 
-**https://0feklevy.github.io/hai/**
+**https://0feklevy.github.io/ursu/**
 
 יצירת קשר: ofeklevy134@gmail.com
 

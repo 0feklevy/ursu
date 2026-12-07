@@ -13,15 +13,19 @@ const ROUTES = {
   words: () => import("./views/words.js"),
   flashcards: () => import("./views/flashcards.js"),
   quiz: () => import("./views/quiz.js"),
+  practice: () => import("./views/practice.js"),
+  exam: () => import("./views/exam.js"),
   profile: () => import("./views/profile.js"),
 };
 const NAV = [
   ["", "home", "בית"], ["learn", "path", "מסלול"], ["words", "book", "מילים"],
-  ["flashcards", "cards", "כרטיסיות"], ["quiz", "bolt", "חידון"], ["profile", "user", "פרופיל"],
+  ["practice", "bolt", "תרגול"], ["exam", "exam", "מבחן"], ["profile", "user", "פרופיל"],
 ];
+// Which nav item lights up for routes that live inside another section.
+const NAV_OF = { flashcards: "practice", quiz: "practice", lesson: "learn" };
 
 const shell = document.getElementById("app");
-shell.innerHTML = `<header class="app-top"><a class="brand" href="#/" aria-label="Hai! דף הבית"><img src="img/brand/logo_mark.svg" alt="" width="38" height="38"><span dir="ltr">Hai!</span></a><nav class="app-nav" aria-label="ניווט ראשי">${NAV.map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join("")}</nav><div class="top-r"><a class="chip pill" id="top-streak" href="#/profile" aria-label="רצף"></a><button class="icon-btn" id="theme-toggle" type="button"></button></div></header><main id="view" class="view" tabindex="-1"></main>`;
+shell.innerHTML = `<header class="app-top"><a class="brand" href="#/" aria-label="Ursu, דף הבית"><img src="img/brand/logo_mark.svg" alt="" width="38" height="38"><span dir="ltr">Ursu</span></a><nav class="app-nav" aria-label="ניווט ראשי">${NAV.map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${icon(i)}<span>${t}</span></a>`).join("")}</nav><div class="top-r"><a class="chip pill" id="top-streak" href="#/profile" aria-label="רצף"></a><button class="icon-btn" id="theme-toggle" type="button"></button></div></header><main id="view" class="view" tabindex="-1"></main>`;
 initThemeToggle(document.getElementById("theme-toggle"));
 const view = document.getElementById("view");
 
@@ -42,18 +46,20 @@ async function route() {
   if (h.includes("access_token=")) return; // sync.js handles it
   const [name = "", ...params] = h.split("/");
   const key = name in ROUTES ? name : "";
-  document.querySelectorAll(".app-nav a").forEach((a) => {
-    const on = a.dataset.r === key || (key === "lesson" && a.dataset.r === "learn");
+  const paintNav = (navKey) => document.querySelectorAll(".app-nav a").forEach((a) => {
+    const on = a.dataset.r === navKey;
     a.classList.toggle("on", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  paintNav(NAV_OF[key] || key);
   document.body.classList.remove("immersive");
-  document.title = "Hai! תרגול רומנית";
+  document.title = "Ursu | תרגול רומנית";
   view.innerHTML = `<div class="page center"><p class="note">רגע, טוענים...</p></div>`;
   try {
     const mod = await ROUTES[key]();
     if (my !== token) return;
     view.innerHTML = "";
+    if (mod.navKey) { const nk = await mod.navKey(params.map(decodeURIComponent)); if (my !== token) return; if (nk) paintNav(nk); }
     if (mod.immersive) document.body.classList.add("immersive");
     await mod.render(view, params.map(decodeURIComponent));
     if (my !== token) return;

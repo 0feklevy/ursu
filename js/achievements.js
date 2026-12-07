@@ -2,6 +2,7 @@ import * as store from "./store.js";
 import { loadCurriculum } from "./data.js";
 import { toast } from "./ui.js";
 import { today } from "./store.js";
+import { sfx } from "./sfx.js";
 
 export const ACHIEVEMENTS = [
   { id: "first_lesson", he: "שיעור ראשון", desc: "סיימתם שיעור אחד", test: (s) => lessonsDone(s) >= 1 },
@@ -30,5 +31,5 @@ export function checkAchievements() {
   const fresh = ACHIEVEMENTS.filter((a) => !s.achievements[a.id] && a.test(s));
   if (!fresh.length) return;
   store.update((st) => { fresh.forEach((a) => (st.achievements[a.id] = today())); }, { silent: true });
-  fresh.forEach((a, i) => setTimeout(() => toast(`הישג חדש: ${a.he}`, "good"), i * 600));
+  fresh.forEach((a, i) => setTimeout(() => { toast(`הישג חדש: ${a.he}`, "good"); sfx("achievement"); }, i * 600));
 }

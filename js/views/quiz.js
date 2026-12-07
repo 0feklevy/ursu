@@ -1,5 +1,7 @@
 import * as store from "../store.js";
-import { loadWords } from "../data.js";
+import { loadWords, withCustom } from "../data.js";
+import { speakingOn, speechSupported } from "../speech.js";
+import { bearSrc } from "../bear.js";
 import { runExercises } from "../exercise.js";
 import { shuffle, sample, fmt, ro, mix } from "../util.js";
 import { wordTile } from "../ui.js";
@@ -36,12 +38,12 @@ function build(words, all) {
 }
 
 export async function render(root) {
-  const { list } = await loadWords();
   const s = store.get();
-  const learned = Object.keys(s.words).map((id) => list.find((w) => w.id === id)).filter(Boolean);
+  const { list, byId } = withCustom(await loadWords(), s);
+  const learned = Object.keys(s.words).map((id) => byId.get(id)).filter(Boolean);
   const pool = learned.length >= 4 ? learned : list.filter((w) => w.level === "A1" && w.pos !== "phrase").slice(0, 60);
   const fallback = learned.length < 4;
-  root.innerHTML = `<div class="page center"><img class="bear" src="img/bear/bear_think.svg" alt="" width="170" height="170"><h1 tabindex="-1">חידון מהיר</h1><p class="lead">עשר שאלות מעורבות על מילים: תרגום, שמיעה וכתיבה.</p>${fallback ? `<p class="note">עוד לא למדתם מספיק מילים, אז לקחנו מילים בסיסיות. אחרי כמה שיעורים החידון יתבסס על המילים שלכם.</p>` : ""}<button class="btn good" id="go">מתחילים</button></div>`;
+  root.innerHTML = `<div class="page center"><img class="bear" src="${bearSrc("think")}" alt="" width="170" height="170"><h1 tabindex="-1">חידון מהיר</h1><p class="lead">עשר שאלות מעורבות על מילים: תרגום, שמיעה, כתיבה ודיבור.</p>${fallback ? `<p class="note">עוד לא למדתם מספיק מילים, אז לקחנו מילים בסיסיות. אחרי כמה שיעורים החידון יתבסס על המילים שלכם.</p>` : ""}<button class="btn good" id="go">מתחילים</button></div>`;
   root.querySelector("#go").onclick = () => start(root, list, pool);
 }
 
@@ -51,6 +53,12 @@ function start(root, all, pool) {
   picks = picks.slice(0, 10);
   const exs = build(picks, all);
   const wordOf = new Map(exs.map((e, i) => [e, picks[i]]));
+  // One speaking item per quiz (when the browser can listen and the learner has not turned speaking off).
+  if (speakingOn() && speechSupported()) {
+    const w = shuffle(picks).find((x) => x.ex_ro) || picks[0];
+    const sp = { type: "speak", ro: w.ex_ro || w.ro, he: w.ex_ro ? w.ex_he : w.he };
+    exs.splice(Math.max(1, exs.length - 3), 0, sp);
+  }
   let ok = 0, n = 0;
   document.body.classList.add("immersive");
   runExercises(root, exs, {

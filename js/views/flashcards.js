@@ -1,16 +1,17 @@
 import * as store from "../store.js";
-import { loadWords, THEMES } from "../data.js";
+import { loadWords, withCustom } from "../data.js";
 import { ro, mix, fmt, shuffle, addDays } from "../util.js";
 import { wordTile, audioBtn, icon } from "../ui.js";
 import { GRADES, schedule, preview, newCard, isDue } from "../srs.js";
 import { checkAchievements } from "../achievements.js";
+import { sfx } from "../sfx.js";
 import { daysText } from "./dashboard.js";
 
 const SESSION = 20;
 
 export async function render(root) {
-  const { list, byId } = await loadWords();
   const s = store.get();
+  const { list, byId } = withCustom(await loadWords(), s);
   const t = store.today();
   const mine = Object.entries(s.words);
   const due = mine.filter(([, c]) => isDue(c, t)).sort((a, b) => a[1].due.localeCompare(b[1].due));
@@ -53,6 +54,7 @@ function session(root, entries, byId) {
     <footer class="run-foot"><button class="btn block" id="show">הצגת התשובה</button><div class="grades" hidden>${GRADES.map((g) => `<button class="btn grade ${g.cls}" data-g="${g.id}"><span>${g.he}</span><small>${preview(c, g.id)}</small></button>`).join("")}</div></footer></div>`;
     const flip = () => {
       if (flipped) return; flipped = true;
+      sfx("flip");
       root.querySelector(".front").hidden = true; root.querySelector(".back").hidden = false;
       root.querySelector("#show").hidden = true; root.querySelector(".grades").hidden = false;
       root.querySelector(".grades .g2").focus({ preventScroll: true });
@@ -69,11 +71,13 @@ function session(root, entries, byId) {
     const id = queue.shift();
     store.update((s) => { s.words[id] = schedule(s.words[id], g); }, { silent: true });
     store.award({ xp: g >= 2 ? 1 : 0, reviews: 1 });
+    sfx(g >= 2 ? "tick" : "tap");
     if (g === 0) { again++; queue.push(id); total = Math.max(total, done + queue.length + 1); } else { done++; good++; }
     card();
   }
   function finish(early) {
     root.onkeydown = null;
+    if (!early && good) sfx("complete");
     checkAchievements();
     const s = store.get(), t = store.today();
     const left = Object.values(s.words).filter((c) => isDue(c, t)).length;
