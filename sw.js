@@ -1,12 +1,26 @@
 // Offline support and speed. Pages: network first with a short wait. Scripts, styles, data, pictures: the saved
 // copy first, refreshed in the background. Recordings: the saved copy first (they never change for the same id).
 // "Save for offline" in the profile fills the same caches ahead of time (js/offline.js).
-const SITE = "hai-site-v1";
+const SITE = "hai-site-11f79901e4";
 const AUDIO = "hai-audio-v1";
 
+// A new worker waits until the page asks for it ({type: "SKIP_WAITING"}, from the "יש גרסה חדשה" notice), so a
+// running session is never switched under the learner. The very first install has nothing to wait for.
+// On install it also refreshes the saved scripts, styles and data, so that after "רענון" every file is from one version.
+const stale = /\.(js|css|json|html)$/;
+async function refreshSaved() {
+  const c = await caches.open(SITE);
+  await c.addAll(["./", "index.html", "app.html"].map((u) => new Request(u, { cache: "reload" }))).catch(() => {});
+  const keys = await c.keys();
+  await Promise.all(keys.filter((k) => stale.test(new URL(k.url).pathname) && !/config\.json$/.test(k.url)).map((k) =>
+    fetch(new Request(k.url, { cache: "reload" })).then((r) => (r.ok && r.type === "basic" ? c.put(k, r) : null)).catch(() => {})));
+}
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SITE).then((c) => c.addAll(["./", "index.html", "app.html"])).catch(() => {}).then(() => self.skipWaiting()));
+  // Each build has its own cache name and fingerprinted script names, so the new worker can take over at once:
+  // an open page keeps its already loaded script, and the next page load gets one consistent version.
+  e.waitUntil(refreshSaved().catch(() => {}).then(() => self.skipWaiting()));
 });
+self.addEventListener("message", (e) => { if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -21,6 +35,12 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // config.json (remote switches, newest version): always from the network, the saved copy only when offline.
+  if (url.pathname.endsWith("/config.json")) {
+    e.respondWith(fetch(req).catch(() => caches.match(req).then((h) => h || Response.error())));
+    return;
+  }
 
   if (url.pathname.includes("/data/audio/")) {
     e.respondWith(

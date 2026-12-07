@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#1F45D6">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/landing.css">
-<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/site.3f6bab5c8b.css">
+<link rel="stylesheet" href="css/landing.b8071a3b5a.css">
+<script src="js/theme-init.193f22791e.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -76,6 +76,30 @@
 <li><b>Deletion:</b> deleting the app removes its local data.</li>
 </ul>
 <p>Questions: <a href="mailto:ofeklevy134@gmail.com">ofeklevy134@gmail.com</a></p>
+<!--
+=====================================================================================================
+DRAFT, NOT LIVE. Paste this section into the page (and edit the "Website" bullets above, see below) in the same release that
+turns on sign-in, payments or ads (COMPILED_IN = true in js/config.js). Until then it must stay commented out.
+
+Also change in the live "Website" list at that point:
+  - "No accounts, no sign-up" -> accounts are optional, needed only to buy or restore full access (and for cloud sync).
+  - "No analytics, ads or trackers" -> remove "ads" if the Light plan with ads is enabled, and describe it below.
+  - "The site loads no fonts, scripts or images from other companies" -> no longer true once the payment window or ads load.
+  - Re-check the iPhone app text separately (the app has its own purchase flow).
+Have the final wording reviewed (this is a draft, not legal advice). Also publish terms of sale and a refund policy page
+(Paddle needs them for approval) and link them from the footer.
+
+<h2>Paid access, sign-in and ads (website)</h2>
+<ul>
+<li><b>Sign-in is optional.</b> You need an account only to buy full access or to restore it on another device. Sign-in is by a link sent to your email, without a password. We store your email address and the access you bought (plan, source, date, transaction id) in our database (Supabase, hosted in the EU or the region chosen at set-up). Your learning progress stays in your browser unless you turn on cloud sync.</li>
+<li><b>Payment is handled by Paddle</b>, which acts as the seller (merchant of record). Paddle collects your payment details, calculates and adds VAT, and sends the receipt. We never see or store your card number. We receive from Paddle only your email, the transaction id and the confirmation of payment. Paddle's own privacy notice applies to the data you give it: https://www.paddle.com/legal/privacy</li>
+<li><b>The checkout script</b> (paddle.js from Paddle's servers) is loaded only when you open the purchase screen, not on other pages.</li>
+<li><b>Access is remembered on your device</b> for up to 14 days between checks, so that full access also works offline. Signing out removes it.</li>
+<li><b>Ads (Light plan only).</b> If you choose the free Light plan, ads may be shown between practice sessions by an ad network (Google AdSense or similar). The ad network may use cookies or similar technology to show and measure ads, according to your consent choice. Paid users and the free trial see no ads. Describe the consent banner and the opt-out here once it exists.</li>
+<li><b>Deletion:</b> write to the address below to delete your account and purchase record. Records that tax law requires us to keep (invoices, kept by Paddle) cannot be deleted.</li>
+</ul>
+=====================================================================================================
+-->
 </div>
 </main>
 <footer class="site-footer"><div class="stitch thin" aria-hidden="true"></div><div class="wrap row">
@@ -83,6 +107,6 @@
 <nav aria-label="קישורים"><a href="app.html#/">תרגול באתר</a><a href="privacy.html">פרטיות</a><a href="support.html">תמיכה</a></nav>
 <span class="note">2026 Ursu פרויקט עצמאי</span>
 </div></footer>
-<script type="module" src="js/landing.js"></script>
+<script type="module" src="js/landing.c689902b0b.js"></script>
 </body>
 </html>
