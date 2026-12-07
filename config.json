@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "monetization": {
+    "enabled": false,
+    "ads": false,
+    "freeSections": 2,
+    "lightLessonsPerDay": 1
+  },
+  "ios": {
+    "latest": "1.0",
+    "min": "1.0",
+    "storeUrl": "",
+    "notes_he": "",
+    "notes_en": ""
+  },
+  "web": {
+    "latest": "1"
+  }
+}
