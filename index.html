@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.95280f2288.css">
-<link rel="stylesheet" href="css/landing.d5f26a18ce.css">
+<link rel="stylesheet" href="css/landing.6c410cbe1d.css">
 <script src="js/theme-init.193f22791e.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Ursu, דף הבית"><img src="img/brand/logo_mark.svg" alt="" width="40" height="40"><span class="brand-copy"><b dir="ltr">Ursu</b><span class="brand-separator" aria-hidden="true">|</span><span class="brand-tagline">תרגול רומנית בקלות!</span></span></a>
+    <a class="brand" href="/" aria-label="Ursu, דף הבית"><img src="img/brand/logo_mark.svg" alt="" width="40" height="40"><span class="brand-copy"><b dir="ltr">Ursu</b><span class="brand-separator" aria-hidden="true">|</span><span class="brand-tagline">תרגול רומנית בקלות!</span></span></a>
     <nav class="nav-links" aria-label="ניווט ראשי">
       <a href="#how">איך לומדים</a>
       <a href="#exam">המבחן</a>
@@ -36,7 +36,7 @@
     </nav>
     <span class="nav-spacer"></span>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="מעבר למצב כהה"></button>
-    <a class="btn small" href="app.html#/">לתרגול</a>
+    <a class="btn small" href="/app">לתרגול</a>
   </div>
 </header>
 
@@ -47,7 +47,7 @@
       <h1>רומנית למבחן B1. בעברית, צעד אחר צעד.</h1>
       <p class="lead">שיעורים של כמה דקות, מילים עם תמונה והקלטה, וסימולציות בפורמט של מבחן ILR. חינם, בלי הרשמה.</p>
       <div class="cta-row">
-        <a class="btn sun" href="app.html#/">מתחילים לתרגל</a>
+        <a class="btn sun" href="/app">מתחילים לתרגל</a>
         <a class="btn on-blue" href="#exam">מה יש במבחן?</a>
       </div>
     </div>
@@ -114,7 +114,7 @@
     <div>
       <h2>המבחן: ארבעה חלקים, 25 נקודות לכל אחד</h2>
       <p>עוברים עם 60 מתוך 100. לכל חלק יש באתר אימון משלו, וחלק נפרד מוקדש ליום הבחינה עצמו: הרשמה, מסמכים, ניהול זמן ורוגע.</p>
-      <a class="btn" href="app.html#/exam">לחלק המבחן</a>
+      <a class="btn" href="/app#/exam">לחלק המבחן</a>
     </div>
     <div class="score" role="img" aria-label="ארבעת חלקי המבחן, 25 נקודות לכל חלק, ציון עובר 60 מתוך 100">
       <div class="score-bar">
@@ -145,7 +145,26 @@
       <li><img src="img/bear/bear_read.svg" alt="" width="72" height="72"><div><h3>עובד בלי אינטרנט</h3><p>שומרים את האתר ואת ההקלטות פעם אחת, ומתרגלים גם ברכבת.</p></div></li>
       <li><img src="img/bear/bear_trophy.svg" alt="" width="72" height="72"><div><h3>רצף, יעד יומי והערכת מוכנות</h3><p>רואים מה עשיתם ומה נשאר עד למבחן. ההערכה היא הערכה בלבד, לא ציון.</p></div></li>
     </ul>
-    <p class="iphone"><b>באייפון</b> יש גם ווידג'טים למסך הבית, תזכורת יומית וסימולציות עם שעון. האפליקציה תעלה ל-App Store בקרוב.</p>
+  </div>
+</section>
+
+<section class="apps" id="app" aria-labelledby="apps-h">
+  <div class="wrap apps-grid">
+    <div class="apps-copy">
+      <p class="apps-k">אפליקציה לטלפון</p>
+      <h2 id="apps-h">בקרוב באייפון ובאנדרואיד</h2>
+      <p class="apps-lead">אותו קורס בעברית, כאפליקציה שמותקנת בטלפון.</p>
+      <ul class="store-chips" aria-label="חנויות האפליקציות">
+        <li><a class="store-chip" id="store-badge"><span><span data-k>בקרוב ב-</span><bdi dir="ltr">App Store</bdi></span></a></li>
+        <li><span class="store-chip"><span>בקרוב ב-<bdi dir="ltr">Google Play</bdi></span></span></li>
+      </ul>
+      <p class="apps-now"><b>בינתיים הכול עובד בדפדפן בטלפון.</b> אפשר להוסיף את האתר למסך הבית, והוא נפתח כמו אפליקציה.</p>
+      <a class="btn sun" href="/app">מתחילים בדפדפן</a>
+    </div>
+    <div class="apps-art">
+      <div class="sun-disc" aria-hidden="true"></div>
+      <div class="device"><img src="img/shots/app_home.webp" alt="מסך המסלול באפליקציה: שיעורים שהושלמו, השיעור הבא ומרטין הדוב" width="600" height="1304" loading="lazy" decoding="async"></div>
+    </div>
   </div>
 </section>
 
@@ -161,11 +180,13 @@
     <details><summary>כמה זה עולה?</summary>
       <p>חינם. התרגול באתר פתוח, בלי הרשמה ובלי כרטיס אשראי.</p></details>
     <details><summary>מה קורה עם הפרטיות שלי?</summary>
-      <p>ההתקדמות נשמרת בדפדפן שלכם בלבד. אין פרסומות ואין כלי מעקב, והאתר לא טוען שום דבר משרתים של חברות אחרות. ניקוי נתוני הדפדפן ימחק גם את ההתקדמות, ולכן כדאי לייצא אותה מדי פעם לקובץ. הפרטים המלאים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p></details>
+      <p>ההתקדמות נשמרת בדפדפן שלכם בלבד. אין פרסומות ואין כלי מעקב, והאתר לא טוען שום דבר משרתים של חברות אחרות. ניקוי נתוני הדפדפן ימחק גם את ההתקדמות, ולכן כדאי לייצא אותה מדי פעם לקובץ. הפרטים המלאים ב<a href="/privacy">מדיניות הפרטיות</a>.</p></details>
     <details><summary>אני לא שומע קול רומני</summary>
       <p>כמעט כל מה שבאתר הוקלט מראש ומושמע ישירות מהאתר. בדקו שהעוצמה פתוחה ושהטלפון לא על שקט. אם הקלטה לא נטענת, בדקו את החיבור לאינטרנט, או שמרו את ההקלטות במכשיר בפרופיל.</p></details>
     <details><summary>אפשר לתרגל בלי אינטרנט?</summary>
       <p>כן. בפרופיל יש כרטיס "שימוש בלי אינטרנט": שמירת האתר לוקחת רגע, ושמירת כל ההקלטות (כ-<bdi dir="ltr">170 MB</bdi>) עדיף לעשות בוויפיי.</p></details>
+    <details><summary>יש לאנדרואיד? ולאייפון?</summary>
+      <p>אפליקציות לאייפון ולאנדרואיד יגיעו בקרוב ל-App Store ול-Google Play. עד אז האתר עובד כבר היום בכל דפדפן, בטלפון ובמחשב. בתפריט הדפדפן אפשר לבחור "הוספה למסך הבית", והוא נפתח כמו אפליקציה.</p></details>
     <details><summary>למה Ursu?</summary>
       <p><span lang="ro" dir="ltr">Ursu</span> זה "הדוב" ברומנית. הדוב שלנו, מרטין, מלווה את השיעורים עם צעיף בצבעי הדגל.</p></details>
   </div>
@@ -176,7 +197,7 @@
     <img class="bear" src="img/bear/bear_point.svg" alt="" width="200" height="200">
     <div>
       <h2>עשר דקות מספיקות כדי להתחיל</h2>
-      <a class="btn" href="app.html#/">לשיעור הראשון</a>
+      <a class="btn" href="/app">לשיעור הראשון</a>
     </div>
   </div>
 </section>
@@ -185,17 +206,17 @@
 <footer class="site-footer">
   <div class="stitch thin" aria-hidden="true"></div>
   <div class="wrap row">
-    <a class="brand" href="./"><img src="img/brand/logo_mark.svg" alt="" width="40" height="40"><span class="brand-copy"><b dir="ltr">Ursu</b><span class="brand-separator" aria-hidden="true">|</span><span class="brand-tagline">תרגול רומנית בקלות!</span></span></a>
+    <a class="brand" href="/"><img src="img/brand/logo_mark.svg" alt="" width="40" height="40"><span class="brand-copy"><b dir="ltr">Ursu</b><span class="brand-separator" aria-hidden="true">|</span><span class="brand-tagline">תרגול רומנית בקלות!</span></span></a>
     <nav aria-label="קישורים">
-      <a href="app.html#/">תרגול</a>
-      <a href="privacy.html">פרטיות</a>
-      <a href="terms.html">תנאי שימוש</a>
-      <a href="support.html">תמיכה</a>
+      <a href="/app">תרגול</a>
+      <a href="/privacy">פרטיות</a>
+      <a href="/terms">תנאי שימוש</a>
+      <a href="/support">תמיכה</a>
       <a href="mailto:ofeklevy134@gmail.com" dir="ltr">ofeklevy134@gmail.com</a>
     </nav>
   </div>
   <p class="wrap disclaimer">Ursu הוא פרויקט עצמאי ואינו קשור ל-ILR או לכל גוף רשמי אחר. התרגילים נכתבו על ידינו ואינם מבחן אמיתי, ואין בהם הבטחה לתוצאה. את מבנה המבחן ואת מועדיו קובע הגוף המארגן, ולכן יש לבדוק אותם באתר הרשמי לפני ההרשמה.</p>
 </footer>
-<script type="module" src="js/landing.9e4b90b3bf.js"></script>
+<script type="module" src="js/landing.754a857158.js"></script>
 </body>
 </html>

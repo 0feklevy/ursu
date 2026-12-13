@@ -1,7 +1,7 @@
 // Offline support and speed. Pages: network first with a short wait. Scripts, styles, data, pictures: the saved
 // copy first, refreshed in the background. Recordings: the saved copy first (they never change for the same id).
 // "Save for offline" in the profile fills the same caches ahead of time (js/offline.js).
-const SITE = "hai-site-f2b2f0c22f";
+const SITE = "hai-site-7dbb0b5897";
 const AUDIO = "hai-audio-v1";
 
 // A new worker waits until the page asks for it ({type: "SKIP_WAITING"}, from the "יש גרסה חדשה" notice), so a
@@ -56,11 +56,14 @@ self.addEventListener("fetch", (e) => {
   }
 
   // Pages: fresh when the network answers quickly, otherwise the saved copy (slow or no connection).
+  // Clean addresses (/app, /privacy) are the same files as app.html and privacy.html, so both share one saved copy.
   if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
+    const last = url.pathname.slice(url.pathname.lastIndexOf("/") + 1);
+    const key = last && !last.includes(".") ? url.origin + url.pathname + ".html" : url.origin + url.pathname;
     e.respondWith(
       caches.open(SITE).then(async (c) => {
-        const hit = await c.match(req, { ignoreSearch: true });
-        const net = fetch(req).then((res) => { if (res.ok && res.type === "basic") c.put(req, res.clone()); return res; });
+        const hit = await c.match(key, { ignoreSearch: true });
+        const net = fetch(req).then((res) => { if (res.ok && res.type === "basic" && !res.redirected) c.put(key, res.clone()); return res; });
         if (!hit) return net.catch(() => c.match("app.html"));
         const slow = new Promise((r) => setTimeout(() => r(hit), 2500));
         return Promise.race([net.catch(() => hit), slow]);
