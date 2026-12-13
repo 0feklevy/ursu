@@ -13,6 +13,9 @@
     "notes_he": "",
     "notes_en": ""
   },
+  "android": {
+    "storeUrl": ""
+  },
   "web": {
     "latest": "1"
   }
