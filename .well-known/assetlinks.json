@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.romanit.ursu",
+      "sha256_cert_fingerprints": [
+        "8F:A9:85:F3:D0:3B:A1:6C:9E:57:36:C2:18:A0:06:AA:FA:BB:CF:10:ED:77:18:27:20:9C:55:77:14:5E:43:D0",
+        "BC:41:E6:D9:7F:C7:72:5C:FE:17:73:B0:47:88:74:38:5C:A6:30:E9:25:18:83:E9:40:77:D0:59:D4:53:00:39"
+      ]
+    }
+  }
+]
