@@ -1,6 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://romanit.app/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://romanit.app/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/en</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/ro</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/ru</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/ar</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/fr</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/es</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
+  <url>
+    <loc>https://romanit.app/de</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://romanit.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanit.app/en"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://romanit.app/ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://romanit.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://romanit.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://romanit.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanit.app/es"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://romanit.app/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanit.app/"/>
+  </url>
   <url><loc>https://romanit.app/app</loc></url>
   <url><loc>https://romanit.app/support</loc></url>
   <url><loc>https://romanit.app/privacy</loc></url>
