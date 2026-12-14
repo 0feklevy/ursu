@@ -1,8 +1,8 @@
 // Offline support and speed. Pages: network first with a short wait. Scripts, styles, data, pictures: the saved
 // copy first, refreshed in the background. Recordings: the saved copy first (they never change for the same id).
 // "Save for offline" in the profile fills the same caches ahead of time (js/offline.js).
-const SITE = "hai-site-b393a1eb90";
-const AUDIO = "hai-audio-v3";
+const SITE = "hai-site-c205c2484b";
+const AUDIO = "hai-audio-v4";
 
 // A new worker waits until the page asks for it ({type: "SKIP_WAITING"}, from the "יש גרסה חדשה" notice), so a
 // running session is never switched under the learner. The very first install has nothing to wait for.
