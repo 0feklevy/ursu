@@ -1,7 +1,7 @@
 // Offline support and speed. Pages: network first with a short wait. Scripts, styles, data, pictures: the saved
 // copy first, refreshed in the background. Recordings: the saved copy first (they never change for the same id).
 // "Save for offline" in the profile fills the same caches ahead of time (js/offline.js).
-const SITE = "hai-site-c205c2484b";
+const SITE = "hai-site-98f0419270";
 const AUDIO = "hai-audio-v4";
 
 // A new worker waits until the page asks for it ({type: "SKIP_WAITING"}, from the "יש גרסה חדשה" notice), so a
@@ -74,7 +74,8 @@ self.addEventListener("fetch", (e) => {
 
   // Everything else (scripts, styles, course data, pictures, fonts): the saved copy at once, refreshed in the
   // background for the next visit. Pictures and fonts never change, so they are not fetched again.
-  const fixed = /\/(img|fonts|sfx)\//.test(url.pathname);
+  // (Sound effects can change between versions, so they are refreshed like scripts.)
+  const fixed = /\/(img|fonts)\//.test(url.pathname);
   e.respondWith(
     caches.open(SITE).then(async (c) => {
       const hit = await c.match(req, { ignoreSearch: true });
