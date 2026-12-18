@@ -2,7 +2,7 @@
 // copy first, refreshed in the background. Recordings: the saved copy first (they never change for the same id).
 // "Save for offline" in the profile fills the same caches ahead of time (js/offline.js).
 const SITE = "hai-site-v2";
-const AUDIO = "hai-audio-v4";
+const AUDIO = "hai-audio-v5";
 
 // A new worker waits until the page asks for it ({type: "SKIP_WAITING"}, from the "יש גרסה חדשה" notice), so a
 // running session is never switched under the learner. The very first install has nothing to wait for.
