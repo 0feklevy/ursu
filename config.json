@@ -7,14 +7,14 @@
     "lightLessonsPerDay": 1
   },
   "ios": {
-    "latest": "1.0",
+    "latest": "1.0.3",
     "min": "1.0",
-    "storeUrl": "",
-    "notes_he": "",
-    "notes_en": ""
+    "storeUrl": "https://apps.apple.com/app/id6846668067",
+    "notes_he": "שיפורים בשיעורים ובתרגול, ותיקוני באגים.",
+    "notes_en": "Improvements to lessons and practice, plus bug fixes."
   },
   "android": {
-    "storeUrl": ""
+    "storeUrl": "https://play.google.com/store/apps/details?id=app.romanit.ursu"
   },
   "web": {
     "latest": "2"
